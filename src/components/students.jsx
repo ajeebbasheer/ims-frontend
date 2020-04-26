@@ -7,6 +7,13 @@ import { paginate } from "../utils/paginate";
 import PaginationItem from "./common/pagination";
 import StudentsTable from "./helpers/studentsTable";
 import { connect } from "react-redux";
+import ReactTableItem from "./helpers/reactTableItem";
+
+const data_demo = [
+  { name: "ajeeb", place: "vettom", fees: 100 },
+  { name: "kajal", place: "java cottage", fees: 300 },
+  { name: "kajal", place: "java cottage", fees: 200 },
+];
 
 class Students extends Component {
   state = {
@@ -95,6 +102,16 @@ class Students extends Component {
       this.state.students
     );
 
+    // passing entire student object will cause write protected error when
+    // updating in react-table. So pass only primitive data. Address and
+    // batch are objects and avoid passing that to table.
+
+    const studentTableList = [];
+    for (let std of studentsList) {
+      let { batch, address, ...tableData } = std;
+      studentTableList.push(tableData);
+    }
+
     if (!studentsList || studentsList.length === 0) {
       return <Loader active inline="centered" />;
     }
@@ -105,12 +122,7 @@ class Students extends Component {
           <Icon name="student" />
           <Header.Content>Students</Header.Content>
         </Header>
-        <SearchBox value={searchQuery} onChange={this.handleSearch} />
-        <StudentsTable
-          students={studentsList}
-          sortColumn={sortColumn}
-          onSort={this.handleSort}
-        />
+        <StudentsTable data={studentTableList} />
         <PaginationItem
           itemsCount={totalCount}
           pageSize={pageSize}

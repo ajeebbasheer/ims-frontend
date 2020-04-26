@@ -22,7 +22,7 @@ import "react-toastify/dist/ReactToastify.css";
 
 class App extends Component {
   render() {
-    return <DemoAPI />;
+    // return <DemoAPI />;
     console.log("StoreReady..", this.props.storeReady);
     if (!this.props.storeReady) {
       console.log("Loading..", this.props.storeReady);

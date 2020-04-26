@@ -4,13 +4,20 @@ import { Button, Segment, Header } from "semantic-ui-react";
 import { connect } from "react-redux";
 import { loadBranches } from "../store/branches";
 import ReactTableItem from "./helpers/reactTableItem";
+import StudentsTable from "./helpers/studentsTable";
+
+const data = [
+  { name: "ajeeb", place: "vettom", fees: 100 },
+  { name: "kajal", place: "java cottage", fees: 300 },
+  { name: "kajal", place: "java cottage", fees: 200 },
+];
 
 class DemoAPI extends Component {
   state = { branches: this.props.branches };
 
   render() {
-    console.log("BRANCHES", this.props.branches);
-    return <ReactTableItem />;
+    // console.log("BRANCHES", this.props.branches);
+    return <StudentsTable data={data} />;
 
     return (
       <>

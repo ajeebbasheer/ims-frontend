@@ -6,17 +6,11 @@ import "react-table-6/react-table.css";
 
 const cellWidth = 100;
 
-const data = [
-  { name: "ajeeb", place: "vettom" },
-  { name: "kajal", place: "java cottage" },
-];
-
 class ReactTableItem extends Component {
   constructor(props) {
     super();
-    console.log("PROOPS", props);
     this.state = {
-      data: data,
+      data: props.data,
       editRows: { 0: false, 1: false },
     };
     // this.renderEditable = this.renderEditable.bind(this);
@@ -24,8 +18,9 @@ class ReactTableItem extends Component {
   state = {};
 
   renderEditable = (cellInfo) => {
+    console.log("HII", cellInfo.original);
     const editable = this.isEditable(cellInfo.index);
-    const cellColor = editable ? "#DCE775" : "";
+    const cellColor = editable ? "#8ED1FC" : "";
 
     return (
       <div
@@ -44,11 +39,11 @@ class ReactTableItem extends Component {
     );
   };
 
-  componentDidUpdate(prevState) {
-    if (prevState.editRows !== this.state.editRows) {
-      this.renderEditable = this.renderEditable.bind(this);
-    }
-  }
+  // componentDidUpdate(prevState) {
+  //   if (prevState.editRows !== this.state.editRows) {
+  //     this.renderEditable = this.renderEditable.bind(this);
+  //   }
+  // }
 
   editRow = (cellInfo) => {
     const editRows = { ...this.state.editRows };
@@ -67,17 +62,24 @@ class ReactTableItem extends Component {
   };
 
   render() {
+    const { data } = this.state;
     const columns = [
       {
         Header: "Name",
         accessor: "name",
-        width: cellWidth,
+        filterable: true,
         Cell: this.renderEditable,
       },
       {
         Header: "Place",
         accessor: "place",
-        width: cellWidth,
+        filterable: true,
+        Cell: this.renderEditable,
+      },
+      {
+        Header: "Fees",
+        accessor: "fees",
+        filterable: true,
         Cell: this.renderEditable,
       },
       {
@@ -88,7 +90,29 @@ class ReactTableItem extends Component {
             onClick={() => this.editRow(cellInfo)}
             content={this.isEditable(cellInfo.index) ? "Update" : "Edit"}
             size="mini"
+            color={this.isEditable(cellInfo.index) ? "blue" : ""}
           />
+        ),
+        filterable: true,
+        filterMethod: (filter, row) => {
+          if (filter.value === "all") {
+            return true;
+          }
+          if (filter.value === "true") {
+            return row[filter.id] >= 21;
+          }
+          return row[filter.id] < 21;
+        },
+        Filter: ({ filter, onChange }) => (
+          <select
+            onChange={(event) => onChange(event.target.value)}
+            style={{ width: "100%" }}
+            value={filter ? filter.value : "all"}
+          >
+            <option value="all">Show All</option>
+            <option value="true">Can Drink</option>
+            <option value="false">Can't Drink</option>
+          </select>
         ),
       },
     ];
@@ -96,8 +120,10 @@ class ReactTableItem extends Component {
       <ReactTable
         data={data}
         columns={columns}
+        width={cellWidth}
         pageSizeOptions={[5, 6, 7, 8, 9, 10, 15, 20, 25, 50]}
         defaultPageSize={5}
+        className="-striped -highlight"
         // style={{
         //   fontSize: "11px",
         //   color: "white",
