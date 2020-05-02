@@ -1,7 +1,6 @@
 import React, { Component } from "react";
 import { Header, Icon, Grid, Button, Divider } from "semantic-ui-react";
-import AddStudentFee from "./forms/addStudentFee";
-import AddIncomeForm from "./forms/addIncomForm";
+import AddIncomeForm from "./forms/addIncomeForm";
 import AddExpenseForm from "./forms/addExpenseForm";
 
 class Accounts extends Component {
@@ -52,7 +51,7 @@ class Accounts extends Component {
             </Button.Group>
           </Grid.Column>
           <Grid.Column width="13">
-            {item === 1 && <AddStudentFee title="Add Income" />}
+            {item === 1 && <AddIncomeForm title="Add Income" />}
             {item === 2 && <AddExpenseForm title="Add Expense" />}
           </Grid.Column>
         </Grid>

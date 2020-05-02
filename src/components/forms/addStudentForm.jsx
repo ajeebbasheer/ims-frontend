@@ -2,14 +2,15 @@ import React, { Component } from "react";
 import { connect } from "react-redux";
 import { addStudent } from "../../store/students";
 import Joi from "joi-browser";
-import { Form, Header } from "semantic-ui-react";
+import { Form, Header, Popup } from "semantic-ui-react";
 
 const emptyFields = {
   firstName: "",
   lastName: "",
   feePaid: 0,
-  branch: "",
-  batch: "",
+  specialFee: "",
+  branchId: "",
+  batchId: "",
   address: "",
   country: "",
   state: "",
@@ -25,8 +26,9 @@ class AddStudentForm extends Component {
       firstName: "",
       lastName: "",
       feePaid: 0,
-      branch: this.props.currentBranch._id,
-      batch: this.props.match.params.batch,
+      specialFee: null,
+      branchId: this.props.currentBranch._id,
+      batchId: "", //this.props.match.params.batch,
       address: "",
       country: "",
       state: "",
@@ -43,14 +45,15 @@ class AddStudentForm extends Component {
   schema = {
     firstName: Joi.string().required().label("First Name"),
     lastName: Joi.string().required().label("Last Name"),
-    branch: Joi.string().required().label("Branch"),
-    batch: Joi.string().required().label("Batch"),
+    branchId: Joi.string().required().label("Branch"),
+    batchId: Joi.string().required().label("Batch"),
     feePaid: Joi.number().label("Fee Paid"),
-    address: Joi.string(),
-    country: Joi.string(),
-    state: Joi.string(),
-    city: Joi.string(),
-    pin: Joi.number().label("Pin"),
+    specialFee: Joi.label("Special Fee"),
+    address: Joi.label("Address"),
+    country: Joi.label("Country"),
+    state: Joi.label("State"),
+    city: Joi.label("City"),
+    pin: Joi.label("Pin"),
     phone: Joi.number().required().label("Phone number"),
     email: Joi.string().required().email().label("Email ID"),
   };
@@ -119,6 +122,8 @@ class AddStudentForm extends Component {
     this.props.handleSubmit(fields);
     this.setState({ success: true });
     this.setState({ fields: emptyFields });
+    // this.props.history.push("/students");
+    // window.location = "/";
   };
 
   componentDidMount() {
@@ -128,9 +133,10 @@ class AddStudentForm extends Component {
     const {
       firstName,
       lastName,
-      branch,
-      batch,
+      branchId,
+      batchId,
       feePaid,
+      specialFee,
       address,
       country,
       state,
@@ -152,7 +158,7 @@ class AddStudentForm extends Component {
         <br />
         <Form success onSubmit={this.handleSubmit}>
           <Form.Group>
-            <Form.Field required width={4}>
+            <Form.Field required width={5}>
               <label>First Name</label>
 
               <Form.Input
@@ -163,7 +169,7 @@ class AddStudentForm extends Component {
                 error={errors.firstName}
               />
             </Form.Field>
-            <Form.Field required width={4}>
+            <Form.Field required width={5}>
               <label>Last Name</label>
 
               <Form.Input
@@ -174,42 +180,60 @@ class AddStudentForm extends Component {
                 error={errors.lastName}
               />
             </Form.Field>
+            <Form.Field required width={3}>
+              <label>Branch</label>
+              <Form.Select
+                options={branchOptions}
+                placeholder="Choose Branch"
+                name="branchId"
+                value={branchId}
+                onChange={this.handleChange}
+                error={errors.branchId}
+                disabled={true}
+              />
+            </Form.Field>
           </Form.Group>
-          <Form.Field required width={3}>
-            <label>Branch</label>
-            <Form.Select
-              options={branchOptions}
-              placeholder="Choose Branch"
-              name="branch"
-              value={branch}
-              onChange={this.handleChange}
-              error={errors.branch}
-              disabled={true}
+          <Form.Group>
+            <Form.Field required width={4}>
+              <label>Batch</label>
+              <Form.Select
+                options={batchOptions}
+                placeholder="Choose Batch"
+                name="batchId"
+                value={batchId}
+                onChange={this.handleChange}
+                error={errors.batchId}
+              />
+            </Form.Field>
+          </Form.Group>
+          <Form.Group>
+            <Form.Field required width={4}>
+              <label>Fee Paid</label>
+              <Form.Input
+                placeholder="Fee Paid"
+                name="feePaid"
+                value={feePaid}
+                onChange={this.handleChange}
+                error={errors.feePaid}
+              />
+            </Form.Field>
+            <Popup
+              content="If fee is other than batch fee"
+              trigger={
+                <Form.Field width={4}>
+                  <label>Special Fee </label>
+                  <Form.Input
+                    placeholder="Discounted Fee"
+                    name="specialFee"
+                    value={specialFee}
+                    onChange={this.handleChange}
+                    error={errors.specialFee}
+                  />
+                </Form.Field>
+              }
             />
-          </Form.Field>
-          <Form.Field required width={3}>
-            <label>Batch</label>
-            <Form.Select
-              options={batchOptions}
-              placeholder="Choose Batch"
-              name="batch"
-              value={batch}
-              onChange={this.handleChange}
-              error={errors.batch}
-            />
-          </Form.Field>
-          <Form.Field required width={3}>
-            <label>Fee Paid</label>
-
-            <Form.Input
-              placeholder="Fee Paid"
-              name="feePaid"
-              value={feePaid}
-              onChange={this.handleChange}
-              error={errors.feePaid}
-            />
-          </Form.Field>
-          <Form.Field required width={12}>
+          </Form.Group>
+          <Form.Field width={12}>
             <label>Address</label>
 
             <Form.TextArea
@@ -251,7 +275,7 @@ class AddStudentForm extends Component {
             />
           </Form.Group>
           <Form.Group>
-            <Form.Field required width={4}>
+            <Form.Field required width={5}>
               <label>Phone</label>
 
               <Form.Input
@@ -262,7 +286,7 @@ class AddStudentForm extends Component {
                 error={errors.phone}
               />
             </Form.Field>
-            <Form.Field required width={4}>
+            <Form.Field required width={5}>
               <label>Email</label>
               <Form.Input
                 placeholder="Email"
@@ -277,7 +301,7 @@ class AddStudentForm extends Component {
             content="Submit"
             primary
             type="submit"
-            disabled={!firstName || !lastName || !batch}
+            disabled={!firstName || !lastName || !batchId}
           />
           {/* 
           {this.state.success && <Message success header="Form Submitted!" />} */}

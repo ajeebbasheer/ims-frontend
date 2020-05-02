@@ -3,7 +3,7 @@ import { Menu, Image, Message } from "semantic-ui-react";
 import { connect } from "react-redux";
 import UserProfile from "./userProfile";
 import BurgerMenu from "./helpers/burgerMenu";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { setCurrentBatch } from "../store/batches";
 import logoICA from "../assets/images/icalogo.png";
 
@@ -21,6 +21,7 @@ class MainHeader extends Component {
 
   render() {
     const { activeItem } = this.state;
+    const { user } = this.props;
 
     return (
       <div className="sticky-mainheader">
@@ -40,53 +41,74 @@ class MainHeader extends Component {
               {this.props.currentBranch.name}
             </Message>
 
-            <Menu.Item>
-              <UserProfile user="ajeeb" />
-            </Menu.Item>
+            {!user && (
+              <>
+                <Menu.Item as={Link} to="/login" name="Login" icon="user" />
+                <Menu.Item
+                  as={Link}
+                  to="/register"
+                  name="Register"
+                  icon="user plus"
+                />
+              </>
+            )}
+            {user && (
+              <>
+                <Menu.Item as={Link} to="/home" name={user.user} icon="group" />
+                <Menu.Item
+                  as={Link}
+                  to="/logout"
+                  name="Logout"
+                  icon="remove user"
+                />
+              </>
+            )}
           </Menu.Menu>
         </Menu>
-        <Menu pointing secondary size="tiny">
-          <Menu.Item
-            as={Link}
-            to="/servers"
-            name="Home"
-            icon="home"
-            active={activeItem === "Home"}
-            onClick={this.handleItemClick}
-          />
-          <Menu.Item
-            as={Link}
-            to="/batches"
-            name="Batches"
-            icon="group"
-            active={activeItem === "Batches"}
-            onClick={this.handleItemClick}
-          />
-          <Menu.Item
-            as={Link}
-            to="/enquiries"
-            name="Enquiries"
-            icon="phone square"
-            active={activeItem === "Enquiries"}
-            onClick={this.handleItemClick}
-          />
-          <Menu.Item
-            as={Link}
-            to="/students"
-            name="Students"
-            icon="student"
-            active={activeItem === "Students"}
-            onClick={this.handleItemClick}
-          />
-          <Menu.Item
-            as={Link}
-            to="/accounts"
-            name="Accounts"
-            icon="money bill alternate outline"
-            active={activeItem === "Accounts"}
-            onClick={this.handleItemClick}
-          />
-        </Menu>
+        {user && (
+          <Menu pointing secondary size="tiny">
+            <Menu.Item
+              as={Link}
+              to="/servers"
+              name="Home"
+              icon="home"
+              active={activeItem === "Home"}
+              onClick={this.handleItemClick}
+            />
+            <Menu.Item
+              as={Link}
+              to="/batches"
+              name="Batches"
+              icon="group"
+              active={activeItem === "Batches"}
+              onClick={this.handleItemClick}
+            />
+            <Menu.Item
+              as={Link}
+              to="/enquiries"
+              name="Enquiries"
+              icon="phone square"
+              active={activeItem === "Enquiries"}
+              onClick={this.handleItemClick}
+            />
+            <Menu.Item
+              as={Link}
+              to="/students"
+              name="Students"
+              icon="student"
+              active={activeItem === "Students"}
+              onClick={this.handleItemClick}
+            />
+            <Menu.Item
+              as={Link}
+              to="/accounts"
+              name="Accounts"
+              icon="money bill alternate outline"
+              active={activeItem === "Accounts"}
+              onClick={this.handleItemClick}
+            />
+          </Menu>
+        )}
       </div>
     );
   }

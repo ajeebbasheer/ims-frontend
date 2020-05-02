@@ -5,16 +5,26 @@ import { apiCallBegan } from "./api";
 const slice = createSlice({
   name: "accounts",
   initialState: {
-    items: null,
-    incomeTypes: [],
-    expenseTypes: [],
     income: [],
     expense: [],
+    incomeByBranch: null,
+    expenseByBranch: null,
+    incomeTypes: [],
+    expenseTypes: [],
     loading: false,
     lastFetch: null,
   },
 
   reducers: {
+    accountsReceived: (accounts, action) => {
+      accounts.income = action.payload.data.income;
+      accounts.expense = action.payload.data.expense;
+      accounts.incomeByBranch = action.payload.data.income_by_branch;
+      accounts.expenseByBranch = action.payload.data.expense_by_branch;
+      accounts.loading = false;
+      accounts.lastFetch = Date.now();
+    },
+
     incExpTypesReceived: (accounts, action) => {
       accounts.incomeTypes = action.payload.data.income_types;
       accounts.expenseTypes = action.payload.data.expense_types;
@@ -41,6 +51,7 @@ const slice = createSlice({
 });
 
 export const {
+  accountsReceived,
   incExpTypesReceived,
   incExpTypesAdded,
   incomeAdded,
@@ -58,6 +69,7 @@ export const addIncExpType = (type) => (dispatch, getState) => {
       url: url + "/addtype",
       method: "post",
       data: type,
+      headers: localStorage.getItem("token"),
       toast: {
         success: "Added new Inc/Exp Type",
         error: "Something went wrong",
@@ -67,12 +79,12 @@ export const addIncExpType = (type) => (dispatch, getState) => {
   );
 };
 
-export const addIncome = (type) => (dispatch, getState) => {
+export const addIncome = (income) => (dispatch, getState) => {
   return dispatch(
     apiCallBegan({
       url: url + "/addincome",
       method: "post",
-      data: type,
+      data: income,
       toast: {
         success: "Added new income",
         error: "Something went wrong",
@@ -82,12 +94,12 @@ export const addIncome = (type) => (dispatch, getState) => {
   );
 };
 
-export const addExpense = (type) => (dispatch, getState) => {
+export const addExpense = (expense) => (dispatch, getState) => {
   return dispatch(
     apiCallBegan({
       url: url + "/addexpense",
       method: "post",
-      data: type,
+      data: expense,
       toast: {
         success: "Added new expense",
         error: "Something went wrong",

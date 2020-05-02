@@ -33,6 +33,12 @@ class BirdView extends Component {
                 primary
                 to="/birdview/addtype"
               />
+              <Button
+                as={Link}
+                content="Register User"
+                primary
+                to="/register"
+              />
             </Button.Group>
           </Grid.Column>
           <Grid.Column width="13">

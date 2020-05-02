@@ -1,20 +1,23 @@
 import logger from "../services/logService";
 import { combineReducers } from "redux";
 import { apiCallBegan } from "./api";
-import branchReducer from "./branches";
-import batchReducer from "./batches";
-import studentReducer from "./students";
-import accountReducer from "./accounts";
-import { branchesReceived, storeLoaded } from "./branches";
-import { batchesReceived } from "./batches";
-import { studentsReceived } from "./students";
-import { incExpTypesReceived } from "./accounts";
+import batchReducer, { batchesReceived } from "./batches";
+import studentReducer, { studentsReceived } from "./students";
+import accountReducer, {
+  accountsReceived,
+  incExpTypesReceived,
+} from "./accounts";
+import branchReducer, { branchesReceived, storeLoaded } from "./branches";
+import enquiryReducer, { enquiriesReceived } from "./enquiries";
+import userReducer from "./users";
 
 export default combineReducers({
   branches: branchReducer,
   batches: batchReducer,
   students: studentReducer,
+  enquiries: enquiryReducer,
   accounts: accountReducer,
+  users: userReducer,
 });
 
 // this action creator is defined here because this will update all stores.
@@ -31,6 +34,8 @@ export const initializeAllStores = () => (dispatch, getState) => {
           branchesReceived.type,
           batchesReceived.type,
           studentsReceived.type,
+          accountsReceived.type,
+          enquiriesReceived.type,
           incExpTypesReceived.type,
         ],
         onComplete: storeLoaded.type,

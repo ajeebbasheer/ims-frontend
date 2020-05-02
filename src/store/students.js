@@ -40,6 +40,9 @@ const slice = createSlice({
         students.itemsByBatch[newStudent.batchId] = [];
       students.itemsByBatch[newStudent.batchId].push(newStudent);
     },
+    studentUpdate: (students, action) => {
+      console.log("Updated students:", action.payload);
+    },
     studentSelect: (students, action) => {
       students.currentstudent = action.payload.data.data;
     },
@@ -52,6 +55,7 @@ export const {
   studentsReceived,
   studentAdded,
   studentSelect,
+  studentUpdate,
   currentstudentsReceived,
 } = slice.actions;
 
@@ -110,10 +114,22 @@ export const addStudent = (student) => (dispatch, getState) => {
   );
 };
 
-export const deletestudent = (id) => (dispatch, getState) => {
+export const updateStudent = (student) => (dispatch, getState) => {
   return dispatch(
     apiCallBegan({
-      url: url + "/deletestudent",
+      url: "/all/upsert",
+      method: "post",
+      data: student,
+      toast: { success: "Added new student" },
+      onSuccess: studentUpdate.type,
+    })
+  );
+};
+
+export const deleteStudent = (id) => (dispatch, getState) => {
+  return dispatch(
+    apiCallBegan({
+      url: "/all/delete",
       method: "post",
       data: { _id: id },
     })

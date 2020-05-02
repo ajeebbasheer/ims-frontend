@@ -22,3 +22,11 @@ export function getDDMMYYYY(date) {
     year: "numeric",
   });
 }
+
+export function getDateFromStr(date_string) {
+  return new Date(date_string);
+}
+
+export function setDateToStr(date_obj) {
+  return;
+}

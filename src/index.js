@@ -13,6 +13,10 @@ import "bootstrap/dist/css/bootstrap.css";
 import "font-awesome/css/font-awesome.css";
 import "semantic-ui-css/semantic.min.css";
 
+// At the time of build itself, all the environment
+// variable will be replaced by it's actual value
+console.log("ENV VARIABLES: ", process.env);
+
 // initialize Sentry
 logger.init();
 

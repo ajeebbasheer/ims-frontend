@@ -2,18 +2,21 @@ import React, { Component } from "react";
 import SearchBox from "./searchBox";
 import logger from "../services/logService";
 import _ from "lodash";
-import { Header, Icon, Loader } from "semantic-ui-react";
+import {
+  Header,
+  Icon,
+  Message,
+  Button,
+  Grid,
+  Segment,
+} from "semantic-ui-react";
 import { paginate } from "../utils/paginate";
+import { Link } from "react-router-dom";
 import PaginationItem from "./common/pagination";
 import StudentsTable from "./helpers/studentsTable";
 import { connect } from "react-redux";
 import ReactTableItem from "./helpers/reactTableItem";
-
-const data_demo = [
-  { name: "ajeeb", place: "vettom", fees: 100 },
-  { name: "kajal", place: "java cottage", fees: 300 },
-  { name: "kajal", place: "java cottage", fees: 200 },
-];
+import AddStudentForm from "./forms/addStudentForm";
 
 class Students extends Component {
   state = {
@@ -21,6 +24,7 @@ class Students extends Component {
     currentPage: 1,
     pageSize: 12,
     searchQuery: "",
+    showAddForm: false,
     sortColumn: { path: "title", order: "asc" },
   };
 
@@ -45,11 +49,12 @@ class Students extends Component {
 
   // Update the list upon change in branch
   componentDidUpdate(prevProps) {
-    const { currentBranch, currentBatch } = this.props;
+    const { currentBranch, currentBatch, students } = this.props;
     try {
       if (
         currentBranch !== prevProps.currentBranch ||
-        currentBatch !== prevProps.currentBatch
+        currentBatch !== prevProps.currentBatch ||
+        students !== prevProps.students
       ) {
         this.updateStudentList();
       }
@@ -72,35 +77,45 @@ class Students extends Component {
     this.setState({ currentPage: data.activePage });
   };
 
-  getPagedData = (students) => {
-    const { pageSize, currentPage, sortColumn, searchQuery } = this.state;
-
-    const allstudents = students;
-    let filtered = allstudents;
-
-    console.log(allstudents, filtered);
-    if (searchQuery) {
-      const filteredByName = allstudents.filter((m) =>
-        m.firstName.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-
-      filtered = filteredByName;
-    }
-
-    const sorted = _.orderBy(filtered, [sortColumn.path], [sortColumn.order]);
-
-    const data = paginate(sorted, currentPage, pageSize);
-
-    return { totalCount: filtered.length, data };
+  renderHeader = () => {
+    return (
+      <Header as="h2" dividing>
+        <div>
+          <Icon name="student" />
+          <Header.Content> Students</Header.Content>
+          {!this.state.showAddForm && (
+            <Button
+              content="Add New Student"
+              primary
+              size="mini"
+              floated="right"
+              onClick={() => {
+                this.setState({ showAddForm: true });
+              }}
+            />
+          )}
+          {this.state.showAddForm && (
+            <Button
+              content="Hide Form"
+              color="teal"
+              size="mini"
+              floated="right"
+              onClick={() => {
+                this.setState({ showAddForm: false });
+              }}
+            />
+          )}
+        </div>
+      </Header>
+    );
   };
 
   render() {
     const { students } = this.props;
     const { pageSize, sortColumn, searchQuery } = this.state;
 
-    const { totalCount, data: studentsList } = this.getPagedData(
-      this.state.students
-    );
+    const studentsList = this.props.students.list;
+    const totalCount = studentsList.length;
 
     // passing entire student object will cause write protected error when
     // updating in react-table. So pass only primitive data. Address and
@@ -109,25 +124,56 @@ class Students extends Component {
     const studentTableList = [];
     for (let std of studentsList) {
       let { batch, address, ...tableData } = std;
+      tableData["batch"] = batch.name;
       studentTableList.push(tableData);
     }
 
     if (!studentsList || studentsList.length === 0) {
-      return <Loader active inline="centered" />;
+      return (
+        <>
+          {this.renderHeader()}
+          {this.state.showAddForm && (
+            <Grid padded={true} columns="two">
+              <Grid.Column width={6}>
+                <Message info>
+                  <Message.Header>No Students Found</Message.Header>
+                </Message>
+              </Grid.Column>
+              <Grid.Column width={10}>
+                <AddStudentForm />
+              </Grid.Column>
+            </Grid>
+          )}
+          {!this.state.showAddForm && (
+            <Message info>
+              <Message.Header>No Students Found</Message.Header>
+            </Message>
+          )}
+        </>
+      );
     }
 
     return (
       <>
-        <Header as="h2" dividing>
-          <Icon name="student" />
-          <Header.Content>Students</Header.Content>
-        </Header>
-        <StudentsTable data={studentTableList} />
-        <PaginationItem
-          itemsCount={totalCount}
-          pageSize={pageSize}
-          onPageChange={this.handlePageChange}
-        />
+        {this.renderHeader()}
+        {this.state.showAddForm && (
+          <Grid padded={true} columns="two">
+            <Grid.Column width={6}>
+              <StudentsTable data={studentTableList} tableWidth={20} />
+            </Grid.Column>
+            <Grid.Column width={10}>
+              <Segment>
+                <AddStudentForm />
+              </Segment>
+            </Grid.Column>
+          </Grid>
+        )}
+
+        {!this.state.showAddForm && (
+          <>
+            <StudentsTable data={studentTableList} />
+          </>
+        )}
       </>
     );
   }
