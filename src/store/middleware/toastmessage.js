@@ -7,11 +7,16 @@ const toastmessage = (store) => (next) => (action) => {
   // single point to log the payload data. Log object data to two lowels.
 
   if (action.type === "api/callSuccess") {
-    console.log("PAYLOAD", action.payload);
-    try {
-      toast.success(action.payload.data.status);
-    } catch (error) {
-      console.log("Response doesn't have status to toast");
+    if (action.payload.toastInfo.doToast) {
+      if (action.payload.status === "OK")
+        if (action.payload.toastInfo.onKO === "FROM_STATUS")
+          toast.success(action.payload.data.status);
+        else toast.success(action.payload.toastInfo.onOK);
+      else {
+        if (action.payload.toastInfo.onKO === "FROM_STATUS")
+          toast.error(action.payload.data.status);
+        else toast.error(action.payload.toastInfo.onKO);
+      }
     }
   } else if (action.type === "api/callFailed") {
     toast.error(action.payload);

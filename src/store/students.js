@@ -82,6 +82,11 @@ export const loadStudents = (selector = null) => (dispatch, getState) => {
         data: selector,
         onStart: studentsRequested.type,
         onSuccess: studentsReceived.type,
+        toastInfo: {
+          doToast: false,
+          onOK: "FROM_STATUS",
+          onKO: "FROM_STATUS",
+        },
       })
     );
   } catch (error) {
@@ -96,8 +101,12 @@ export const getStudent = (identifier) => (dispatch, getState) => {
       url: url + "/getstudent",
       method: "post",
       data: identifier,
-      toast: { success: "Student Changed" },
       onSuccess: studentSelect.type,
+      toastInfo: {
+        doToast: false,
+        onOK: "FROM_STATUS",
+        onKO: "FROM_STATUS",
+      },
     })
   );
 };
@@ -108,8 +117,12 @@ export const addStudent = (student) => (dispatch, getState) => {
       url: url + "/addstudent",
       method: "post",
       data: student,
-      toast: { success: "Added new student" },
       onSuccess: studentAdded.type,
+      toastInfo: {
+        doToast: true,
+        onOK: "Added new Student",
+        onKO: "FROM_STATUS",
+      },
     })
   );
 };
@@ -120,8 +133,12 @@ export const updateStudent = (student) => (dispatch, getState) => {
       url: "/all/upsert",
       method: "post",
       data: student,
-      toast: { success: "Added new student" },
       onSuccess: studentUpdate.type,
+      toastInfo: {
+        doToast: true,
+        onOK: "Updated New Student",
+        onKO: "FROM_STATUS",
+      },
     })
   );
 };
@@ -132,6 +149,11 @@ export const deleteStudent = (id) => (dispatch, getState) => {
       url: "/all/delete",
       method: "post",
       data: { _id: id },
+      toastInfo: {
+        doToast: true,
+        onOK: "Deleted student",
+        onKO: "FROM_STATUS",
+      },
     })
   );
 };

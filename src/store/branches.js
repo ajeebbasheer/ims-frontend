@@ -63,6 +63,11 @@ export const loadBranches = () => (dispatch, getState) => {
       data: { all: "ALL" },
       onStart: branchesRequested.type,
       onSuccess: branchesReceived.type,
+      toastInfo: {
+        doToast: false,
+        onOK: "FROM_STATUS",
+        onKO: "FROM_STATUS",
+      },
     })
   );
 };
@@ -73,7 +78,11 @@ export const getBranch = (id) => (dispatch, getState) => {
       url: url + "/getbranch",
       method: "post",
       data: { _id: id },
-      toast: { success: "Branch Changed", error: "Something went wrong" },
+      toastInfo: {
+        doToast: true,
+        onOK: "Branch Changed",
+        onKO: "FROM_STATUS",
+      },
       onSuccess: branchSelect.type,
     })
   );
@@ -85,7 +94,11 @@ export const addBranch = (branch) => (dispatch, getState) => {
       url: url + "/addbranch",
       method: "post",
       data: branch,
-      toast: { success: "Added new branch", error: "Something went wrong" },
+      toastInfo: {
+        doToast: true,
+        onOK: "Added new branch",
+        onKO: "FROM_STATUS",
+      },
       onSuccess: branchAdded.type,
     })
   );
@@ -97,6 +110,11 @@ export const deleteBranch = (id) => (dispatch, getState) => {
       url: url + "/deletebranch",
       method: "post",
       data: { _id: id },
+      toastInfo: {
+        doToast: true,
+        onOK: "Deleted Branch",
+        onKO: "FROM_STATUS",
+      },
     })
   );
 };

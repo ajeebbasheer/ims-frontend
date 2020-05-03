@@ -242,6 +242,7 @@ const mapDispatchToProps = (dispatch) => {
   return {
     handleSubmit: (formData) => {
       dispatch(addEnquiry(formData));
+      // window.location = "/enquiries";
     },
   };
 };

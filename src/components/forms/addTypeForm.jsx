@@ -6,9 +6,6 @@ import { addIncExpType } from "../../store/accounts";
 
 const emptyFields = {
   name: "",
-  code: "",
-  branch: "",
-  fee: "",
 };
 
 const options = [
@@ -93,7 +90,7 @@ class AddTypeForm extends Component {
               name="type"
               value={type}
               onChange={this.handleChange}
-              error={errors.branch}
+              error={errors.type}
             />
           </Form.Field>
           <Form.Field required width={6}>
@@ -107,7 +104,7 @@ class AddTypeForm extends Component {
               error={errors.name}
             />
           </Form.Field>
-          <Form.Field required width={3}>
+          <Form.Field width={3}>
             <label>Tag</label>
             <Form.Input
               placeholder="Tag"

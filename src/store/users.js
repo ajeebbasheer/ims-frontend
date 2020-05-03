@@ -1,7 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { apiCallBegan } from "./api";
-import logger from "../services/logService";
-import setJWT from "../services/authService";
 
 // createSlice = createAction + createReducer
 const slice = createSlice({
@@ -46,6 +44,11 @@ export const registerUser = (user) => (dispatch, getState) => {
       data: user,
       toastRespStatus: true,
       onSuccess: registered.type,
+      toastInfo: {
+        doToast: true,
+        onOK: "Register Successful",
+        onKO: "FROM_STATUS",
+      },
     })
   );
 };
@@ -58,9 +61,10 @@ export const LoginUser = (user) => (dispatch, getState) => {
       data: user,
       toastRespStatus: true,
       onSuccess: loginSuccess.type,
-      toast: {
-        success: "Login Successfull",
-        error: "Invalid Username or Password",
+      toastInfo: {
+        doToast: true,
+        onOK: "Login Successful",
+        onKO: "Invalid Username or Password",
       },
     })
   );

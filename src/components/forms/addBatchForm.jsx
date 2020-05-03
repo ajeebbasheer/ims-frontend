@@ -16,7 +16,7 @@ class AddBatchForm extends Component {
     fields: {
       name: "",
       code: "",
-      branch: "",
+      branch: this.props.branches.currentBranch._id,
       fee: "",
     },
     errors: {},
@@ -27,7 +27,7 @@ class AddBatchForm extends Component {
   schema = {
     name: Joi.string().required().label("Batch Name"),
     code: Joi.string().required().label("Batch Code"),
-    branch: Joi.string().required().label("Branch"),
+    branch: Joi.label("Branch"),
     fee: Joi.number().label("Batch Fee"),
   };
 
@@ -82,9 +82,8 @@ class AddBatchForm extends Component {
   };
 
   render() {
-    const { name, code, branch, fee } = this.state.fields;
-
-    const { list, currentBranch } = this.props.branches;
+    const { list } = this.props.branches;
+    const { name, branch, code, fee } = this.state.fields;
 
     const options = this.createOptions(list);
 
@@ -117,16 +116,16 @@ class AddBatchForm extends Component {
               error={errors.code}
             />
           </Form.Field>
-          <Form.Field required width={3}>
+          <Form.Field width={3}>
             <label>Branch</label>
             <Form.Select
               options={options}
               placeholder="Choose Branch"
               name="branch"
-              value={currentBranch ? currentBranch._id : branch}
+              value={branch}
               onChange={this.handleChange}
               error={errors.branch}
-              disabled={currentBranch ? true : false}
+              disabled={true}
             />
           </Form.Field>
           <Form.Field required width={3}>

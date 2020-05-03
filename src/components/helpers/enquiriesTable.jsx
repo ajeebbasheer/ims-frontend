@@ -50,11 +50,12 @@ class EnquiriesTable extends Component {
     );
   };
 
-  // componentDidUpdate(prevState) {
-  //   if (prevState.editRows !== this.state.editRows) {
-  //     this.renderEditable = this.renderEditable.bind(this);
-  //   }
-  // }
+  componentDidUpdate(prevProps) {
+    if (prevProps.data !== this.props.data) {
+      console.log("Hit this place");
+      this.setState({ data: this.props.data });
+    }
+  }
 
   cancelEdit = (cellInfo) => {
     const editRows = { ...this.state.editRows };
@@ -86,6 +87,15 @@ class EnquiriesTable extends Component {
     const { data } = this.state;
 
     console.log("DATA", data);
+    // passing entire student object will cause write protected error when
+    // updating in react-table. So pass only primitive data. Address and
+    // batch are objects and avoid passing that to table.
+
+    const enquiryTableList = [];
+    for (let std of data) {
+      let { batch, address, ...tableData } = std;
+      enquiryTableList.push(tableData);
+    }
 
     const columns = [
       {
@@ -102,7 +112,7 @@ class EnquiriesTable extends Component {
       },
       {
         Header: "Batch",
-        accessor: "batch",
+        accessor: "batchName",
         filterable: true,
       },
       {
@@ -203,14 +213,13 @@ class EnquiriesTable extends Component {
 
     return (
       <ReactTable
-        data={data}
+        data={enquiryTableList}
         columns={columns}
         width={cellWidth}
         pageSizeOptions={[5, 6, 7, 8, 9, 10, 15, 20, 25, 50]}
         defaultPageSize={8}
         className="-striped -highlight"
         getTrProps={(state, rowInfo, column) => {
-          console.log("ROWINFO", rowInfo, column, state);
           return {
             style: {
               background: rowInfo
@@ -242,7 +251,6 @@ const mapDispatchToProps = (dispatch) => {
       console.log("FORMDATA", UpsertData, fields);
       dispatch(addStudent(formData));
       dispatch(updateEnquiry(UpsertData));
-      window.location = "/enquiries";
     },
   };
 };

@@ -10,8 +10,8 @@ import "react-semantic-ui-datepickers/dist/react-semantic-ui-datepickers.css";
 
 const emptyFields = {
   type: "",
-  branch: "",
-  batch: "",
+  branchId: "",
+  batchId: "",
   amount: "",
   student: "",
   desc: "",
@@ -40,8 +40,8 @@ class AddIncomeForm extends Component {
     super(props);
     this.state = {
       fields: {
-        branch: props.currentBranch._id,
-        batch: "",
+        branchId: props.currentBranch._id,
+        batchId: "",
         student: "",
         amount: "",
         desc: "",
@@ -62,9 +62,9 @@ class AddIncomeForm extends Component {
 
   schema = {
     type: Joi.string().label("Income Type"),
-    branch: Joi.label("Branch"),
+    branchId: Joi.label("Branch"),
     incomeType: Joi.string().required().label("Income Type"),
-    batch: Joi.label("Batch"),
+    batchId: Joi.label("Batch"),
     student: Joi.label("Student"),
     desc: Joi.label("Description"),
     date: Joi.string().required().label("Date"),
@@ -143,7 +143,7 @@ class AddIncomeForm extends Component {
     fields[name] = value;
     this.setState({ fields });
 
-    if (name === "batch") {
+    if (name === "batchId") {
       this.setState({ students: this.props.students[value] });
     } else if (name === "student") {
       const selectedStudent = this.state.students.find((s) => s._id === value);
@@ -201,9 +201,9 @@ class AddIncomeForm extends Component {
   }
   render() {
     const {
-      branch,
+      branchId,
       incomeType,
-      batch,
+      batchId,
       student,
       date,
       amount,
@@ -246,10 +246,10 @@ class AddIncomeForm extends Component {
               <Form.Select
                 options={branchOptions}
                 placeholder="Choose Branch"
-                name="branch"
-                value={branch}
+                name="branchId"
+                value={branchId}
                 onChange={this.handleChange}
-                error={errors.branch}
+                error={errors.branchId}
                 disabled={true}
               />
             </Form.Field>
@@ -259,10 +259,10 @@ class AddIncomeForm extends Component {
               <Form.Select
                 options={batchOptions}
                 placeholder="Choose Batch"
-                name="batch"
-                value={batch}
+                name="batchId"
+                value={batchId}
                 onChange={this.handleChange}
-                error={errors.batch}
+                error={errors.batchId}
               />
             </Form.Field>
             {students && (
@@ -363,7 +363,7 @@ const mapDispatchToProps = (dispatch) => {
     handleSubmit: (formData) => {
       console.log("FORMDATA", formData);
       dispatch(addIncome(formData));
-      window.location = "/accounts";
+      // window.location = "/accounts";
     },
   };
 };

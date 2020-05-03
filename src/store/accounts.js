@@ -70,11 +70,12 @@ export const addIncExpType = (type) => (dispatch, getState) => {
       method: "post",
       data: type,
       headers: localStorage.getItem("token"),
-      toast: {
-        success: "Added new Inc/Exp Type",
-        error: "Something went wrong",
-      },
       onSuccess: incExpTypesAdded.type,
+      toastInfo: {
+        doToast: true,
+        onOK: "Added New Income/Expense Type",
+        onKO: "FROM_STATUS",
+      },
     })
   );
 };
@@ -85,9 +86,10 @@ export const addIncome = (income) => (dispatch, getState) => {
       url: url + "/addincome",
       method: "post",
       data: income,
-      toast: {
-        success: "Added new income",
-        error: "Something went wrong",
+      toastInfo: {
+        doToast: true,
+        onOK: "Added New Income",
+        onKO: "FROM_STATUS",
       },
       onSuccess: incomeAdded.type,
     })
@@ -100,9 +102,10 @@ export const addExpense = (expense) => (dispatch, getState) => {
       url: url + "/addexpense",
       method: "post",
       data: expense,
-      toast: {
-        success: "Added new expense",
-        error: "Something went wrong",
+      toastInfo: {
+        doToast: true,
+        onOK: "Added New Expense",
+        onKO: "FROM_STATUS",
       },
       onSuccess: expenesAdded.type,
     })

@@ -6,8 +6,18 @@ import StatComponent from "./helpers/statComponent";
 import AccountsTable from "./helpers/accountsTable";
 
 class Home extends Component {
-  state = {};
+  state = { updateFlag: false };
 
+  componentDidUpdate(prevProps) {
+    if (
+      prevProps.incomeByBranch !== this.props.incomeByBranch ||
+      prevProps.expenseByBranch !== this.props.expenseByBranch ||
+      prevProps.currentBranch !== this.props.currentBranch
+    ) {
+      console.log("Updated Income");
+      this.setState({ updateFlag: !this.state.updateFlag });
+    }
+  }
   render() {
     const { incomeByBranch, expenseByBranch, currentBranch } = this.props;
     const incomeList = incomeByBranch[currentBranch._id];

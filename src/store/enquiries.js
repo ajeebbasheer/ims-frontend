@@ -42,6 +42,16 @@ const slice = createSlice({
     },
     enquiryUpdate: (enquiries, action) => {
       console.log("Updated enquiries:", action.payload.data.data);
+      const updated_data = action.payload.data.updated_data;
+      const { _id: enqId, branchId, batchId } = updated_data;
+      let index = enquiries.list.findIndex((x) => x._id === enqId);
+      enquiries.list[index] = updated_data;
+      index = enquiries.itemsByBranch[branchId].findIndex(
+        (x) => x._id === enqId
+      );
+      enquiries.itemsByBranch[branchId][index] = updated_data;
+      index = enquiries.itemsByBatch[batchId].findIndex((x) => x._id === enqId);
+      enquiries.itemsByBatch[batchId][index] = updated_data;
     },
     enquirySelect: (enquiries, action) => {
       enquiries.currentenquiry = action.payload.data.data;
@@ -82,6 +92,11 @@ export const loadenquiries = (selector = null) => (dispatch, getState) => {
         data: selector,
         onStart: enquiriesRequested.type,
         onSuccess: enquiriesReceived.type,
+        toastInfo: {
+          doToast: false,
+          onOK: "FROM_STATUS",
+          onKO: "FROM_STATUS",
+        },
       })
     );
   } catch (error) {
@@ -96,8 +111,12 @@ export const getEnquiry = (identifier) => (dispatch, getState) => {
       url: url + "/getenquiry",
       method: "post",
       data: identifier,
-      toast: { success: "enquiry Changed" },
       onSuccess: enquirySelect.type,
+      toastInfo: {
+        doToast: false,
+        onOK: "FROM_STATUS",
+        onKO: "FROM_STATUS",
+      },
     })
   );
 };
@@ -108,8 +127,12 @@ export const addEnquiry = (enquiry) => (dispatch, getState) => {
       url: url + "/addenquiry",
       method: "post",
       data: enquiry,
-      toast: { success: "Added new enquiry" },
       onSuccess: enquiryAdded.type,
+      toastInfo: {
+        doToast: true,
+        onOK: "Added new enquiry",
+        onKO: "FROM_STATUS",
+      },
     })
   );
 };
@@ -120,8 +143,12 @@ export const updateEnquiry = (enquiry) => (dispatch, getState) => {
       url: "/all/upsert",
       method: "post",
       data: enquiry,
-      toast: { success: "Updated new enquiry" },
       onSuccess: enquiryUpdate.type,
+      toastInfo: {
+        doToast: true,
+        onOK: "Updated enquiry",
+        onKO: "FROM_STATUS",
+      },
     })
   );
 };
@@ -132,6 +159,11 @@ export const deleteEnquiry = (id) => (dispatch, getState) => {
       url: "/all/delete",
       method: "post",
       data: { _id: id },
+      toastInfo: {
+        doToast: true,
+        onOK: "Deleted Enquiry",
+        onKO: "FROM_STATUS",
+      },
     })
   );
 };

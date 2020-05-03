@@ -99,7 +99,19 @@ class StudentsTable extends Component {
   render() {
     const { data } = this.props;
 
-    console.log("DATA", data);
+    console.log("INPUT-DATA", data);
+
+    // passing entire student object will cause write protected error when
+    // updating in react-table. So pass only primitive data. Address and
+    // batch are objects and avoid passing that to table.
+
+    const studentTableList = [];
+    for (let std of data) {
+      let { batch, address, ...tableData } = std;
+      studentTableList.push(tableData);
+    }
+
+    console.log("studentTableList", studentTableList);
 
     const columns = [
       {
@@ -116,7 +128,7 @@ class StudentsTable extends Component {
       },
       {
         Header: "Batch",
-        accessor: "batch",
+        accessor: "batchName",
         filterable: true,
 
         filterMethod: (filter, row) => {
@@ -152,7 +164,7 @@ class StudentsTable extends Component {
         accessor: "feePaid",
         filterable: true,
         width: 100,
-        Cell: this.renderEditable,
+        // Cell: this.renderEditable,
       },
       {
         Header: "Phone",
@@ -193,7 +205,7 @@ class StudentsTable extends Component {
 
     return (
       <ReactTable
-        data={data}
+        data={studentTableList}
         columns={columns}
         width={cellWidth}
         pageSizeOptions={[5, 6, 7, 8, 9, 10, 15, 20, 25, 50]}
@@ -229,7 +241,6 @@ const mapDispatchToProps = (dispatch) => {
       };
       console.log("FORMDATA", updateInput);
       dispatch(updateStudent(updateInput));
-      dispatch(addIncome(formData));
     },
   };
 };

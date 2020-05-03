@@ -117,16 +117,18 @@ class Students extends Component {
     const studentsList = this.props.students.list;
     const totalCount = studentsList.length;
 
-    // passing entire student object will cause write protected error when
-    // updating in react-table. So pass only primitive data. Address and
-    // batch are objects and avoid passing that to table.
+    console.log("ACTUAL STD LIST", this.props.students.list);
 
-    const studentTableList = [];
-    for (let std of studentsList) {
-      let { batch, address, ...tableData } = std;
-      tableData["batch"] = batch.name;
-      studentTableList.push(tableData);
-    }
+    // // passing entire student object will cause write protected error when
+    // // updating in react-table. So pass only primitive data. Address and
+    // // batch are objects and avoid passing that to table.
+
+    // const studentTableList = [];
+    // for (let std of studentsList) {
+    //   let { batch, address, ...tableData } = std;
+    //   tableData["batch"] = batch.name;
+    //   studentTableList.push(tableData);
+    // }
 
     if (!studentsList || studentsList.length === 0) {
       return (
@@ -159,7 +161,7 @@ class Students extends Component {
         {this.state.showAddForm && (
           <Grid padded={true} columns="two">
             <Grid.Column width={6}>
-              <StudentsTable data={studentTableList} tableWidth={20} />
+              <StudentsTable data={studentsList} tableWidth={20} />
             </Grid.Column>
             <Grid.Column width={10}>
               <Segment>
@@ -171,7 +173,7 @@ class Students extends Component {
 
         {!this.state.showAddForm && (
           <>
-            <StudentsTable data={studentTableList} />
+            <StudentsTable data={studentsList} />
           </>
         )}
       </>

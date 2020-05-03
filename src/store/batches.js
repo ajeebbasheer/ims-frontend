@@ -70,6 +70,11 @@ export const loadBatches = (branch) => (dispatch, getState) => {
       data: { branchId: branch },
       onStart: batchesRequested.type,
       onSuccess: batchesReceived.type,
+      toastInfo: {
+        doToast: false,
+        onOK: "Loaded Batches",
+        onKO: "FROM_STATUS",
+      },
     })
   );
 };
@@ -80,7 +85,11 @@ export const getBatch = (id) => (dispatch, getState) => {
       url: url + "/getbatch",
       method: "post",
       data: { _id: id },
-      toast: { success: "batch Changed" },
+      toastInfo: {
+        doToast: true,
+        onOK: "Batch Changed",
+        onKO: "FROM_STATUS",
+      },
       onSuccess: batchSelect.type,
     })
   );
@@ -92,7 +101,11 @@ export const addBatch = (batch) => (dispatch, getState) => {
       url: url + "/addbatch",
       method: "post",
       data: batch,
-      toast: { success: "Added new batch" },
+      toastInfo: {
+        doToast: true,
+        onOK: "Added new batch",
+        onKO: "FROM_STATUS",
+      },
       onSuccess: batchAdded.type,
     })
   );
@@ -104,6 +117,11 @@ export const deleteBatch = (id) => (dispatch, getState) => {
       url: url + "/deletebatch",
       method: "post",
       data: { _id: id },
+      toastInfo: {
+        doToast: true,
+        onOK: "Deleted new batch",
+        onKO: "FROM_STATUS",
+      },
     })
   );
 };

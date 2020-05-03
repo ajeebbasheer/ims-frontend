@@ -45,6 +45,10 @@ class Enquiries extends Component {
 
   // Update the list upon change in branch
   componentDidUpdate(prevProps) {
+    if (prevProps.enquiries !== this.props.enquiries) {
+      console.log("Updated Enquiries");
+      this.setState({ enquiries: this.props.enquiries.list });
+    }
     const { currentBranch, currentBatch } = this.props;
     try {
       if (
@@ -135,17 +139,6 @@ class Enquiries extends Component {
       this.state.enquiries
     );
 
-    // passing entire student object will cause write protected error when
-    // updating in react-table. So pass only primitive data. Address and
-    // batch are objects and avoid passing that to table.
-
-    const enquiryTableList = [];
-    for (let std of enquiryList) {
-      let { batch, address, ...tableData } = std;
-      tableData["batch"] = batch.name;
-      enquiryTableList.push(tableData);
-    }
-
     if (!enquiryList || enquiryList.length === 0) {
       return (
         <>
@@ -178,7 +171,7 @@ class Enquiries extends Component {
           <Grid padded={true} columns="two">
             <Grid.Column width={6}>
               <>
-                <EnquiriesTable data={enquiryTableList} />
+                <EnquiriesTable data={enquiryList} />
               </>
             </Grid.Column>
             <Grid.Column width={10}>
@@ -188,7 +181,7 @@ class Enquiries extends Component {
         )}
         {!this.state.showAddForm && (
           <>
-            <EnquiriesTable data={enquiryTableList} />
+            <EnquiriesTable data={enquiryList} />
           </>
         )}
       </>

@@ -39,6 +39,11 @@ export const initializeAllStores = () => (dispatch, getState) => {
           incExpTypesReceived.type,
         ],
         onComplete: storeLoaded.type,
+        toastInfo: {
+          doToast: false,
+          onOK: "",
+          onKO: "",
+        },
       })
     );
   } catch (error) {
